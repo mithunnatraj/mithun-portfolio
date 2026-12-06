@@ -6,6 +6,7 @@ export default function Contact() {
     email: '',
     subject: '',
     message: '',
+    website: '',
   });
   const [status, setStatus] = useState('idle'); // idle, loading, success, error
   const [errorMessage, setErrorMessage] = useState('');
@@ -39,7 +40,7 @@ export default function Contact() {
 
       if (response.ok && data.success) {
         setStatus('success');
-        setFormData({ name: '', email: '', subject: '', message: '' });
+        setFormData({ name: '', email: '', subject: '', message: '', website: '' });
       } else {
         setStatus('error');
         setErrorMessage(data.error || 'Something went wrong. Please try again later.');
@@ -156,6 +157,7 @@ export default function Contact() {
                   value={formData.email}
                   onChange={handleChange}
                   required
+                  maxLength={254}
                   placeholder="e.g. tester@domain.com"
                   className="px-4 py-3 bg-[var(--color-dark-bg)]/85 text-white border border-gray-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all"
                   disabled={status === 'loading'}
@@ -172,9 +174,24 @@ export default function Contact() {
                 name="subject"
                 value={formData.subject}
                 onChange={handleChange}
+                maxLength={150}
                 placeholder="e.g. High Severity bug in regression suite"
                 className="px-4 py-3 bg-[var(--color-dark-bg)]/85 text-white border border-gray-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all"
                 disabled={status === 'loading'}
+              />
+            </div>
+
+            {/* Hidden honeypot field for automated spam bots */}
+            <div className="hidden" aria-hidden="true">
+              <label htmlFor="website">Website</label>
+              <input
+                type="text"
+                id="website"
+                name="website"
+                value={formData.website}
+                onChange={handleChange}
+                tabIndex={-1}
+                autoComplete="off"
               />
             </div>
 
@@ -187,6 +204,7 @@ export default function Contact() {
                 value={formData.message}
                 onChange={handleChange}
                 required
+                maxLength={3000}
                 rows={5}
                 placeholder="Enter your message details or describe the bug..."
                 className="px-4 py-3 bg-[var(--color-dark-bg)]/85 text-white border border-gray-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all resize-none"

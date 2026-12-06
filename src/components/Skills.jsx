@@ -1,16 +1,16 @@
 // Actual image/logo URLs from official CDNs (Devicon, SimpleIcons, Iconify)
 const SKILL_IMAGE_MAP = {
   // Tools & Automation (Devicon / SimpleIcons)
-  "Playwright (JavaScript)": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/playwright/playwright-original.svg",
-  "Playwright": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/playwright/playwright-original.svg",
-  "Postman": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg",
-  "Jira": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jira/jira-original.svg",
-  "Git": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg",
-  "GitHub": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg",
-  "VS Code": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg",
+  "Playwright (JavaScript)": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/playwright/playwright-original.svg",
+  "Playwright": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/playwright/playwright-original.svg",
+  "Postman": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postman/postman-original.svg",
+  "Jira": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/jira/jira-original.svg",
+  "Git": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg",
+  "GitHub": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg",
+  "VS Code": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vscode/vscode-original.svg",
   "Google Sheets": "https://cdn.simpleicons.org/googlesheets/34A853",
   "Google Antigravity": "https://cdn.simpleicons.org/google/4285F4",
-  "Gherkin": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cucumber/cucumber-plain.svg",
+  "Gherkin": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/cucumber/cucumber-plain.svg",
   "BDD": "https://api.iconify.design/lucide/git-branch.svg?color=%2310b981",
 
   // API Testing
@@ -22,9 +22,9 @@ const SKILL_IMAGE_MAP = {
   "Claude": "https://api.iconify.design/simple-icons/anthropic.svg?color=%23d97757",
 
   // Programming
-  "JavaScript": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg",
-  "HTML5": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg",
-  "CSS3": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg",
+  "JavaScript": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg",
+  "HTML5": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg",
+  "CSS3": "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg",
 
   // Manual Testing
   "Functional Testing": "https://api.iconify.design/lucide/check-circle-2.svg?color=%2310b981",
