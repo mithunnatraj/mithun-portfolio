@@ -267,8 +267,8 @@ function buildVisitEmail({
           </tr>
           <tr>
             <td style="padding:0 32px 28px 32px;text-align:center;">
-              <a href="https://mithunkumar-qa.vercel.app/" style="display:inline-block;background:linear-gradient(90deg,#06b6d4 0%,#10b981 100%);color:#06121a;text-decoration:none;padding:11px 24px;font-size:13px;font-weight:700;border-radius:8px;">
-                Open Live Portfolio
+              <a href="https://vercel.com/mithunkumarn12/mithun-portfolio/analytics" style="display:inline-block;background:linear-gradient(90deg,#06b6d4 0%,#10b981 100%);color:#06121a;text-decoration:none;padding:11px 24px;font-size:13px;font-weight:700;border-radius:8px;">
+                Open Vercel Analytics
               </a>
             </td>
           </tr>
