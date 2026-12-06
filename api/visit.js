@@ -9,8 +9,8 @@ const ALLOWED_ORIGINS = new Set([
   'http://127.0.0.1:5173',
 ]);
 
-// 1 notification per IP per 30 minutes per warm serverless instance
-const DEDUP_WINDOW_MS = 30 * 60 * 1000;
+// 1 notification per IP per 5 minutes per warm serverless instance
+const DEDUP_WINDOW_MS = 5 * 60 * 1000;
 const recentVisitors = new Map();
 
 const BOT_UA_REGEX =
