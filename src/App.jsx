@@ -43,7 +43,6 @@ function App() {
     }
 
     const timer = setTimeout(() => {
-      window.sessionStorage.setItem('portfolio_visit_notified', '1');
       fetch('/api/visit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -52,9 +51,15 @@ function App() {
           referrer: document.referrer || '',
           screen: `${window.screen.width}x${window.screen.height}`,
         }),
-      }).catch(() => {
-        // Ignore silent tracking network errors
-      });
+      })
+        .then((res) => {
+          if (res.ok) {
+            window.sessionStorage.setItem('portfolio_visit_notified', '1');
+          }
+        })
+        .catch(() => {
+          // Ignore silent tracking network errors
+        });
     }, 2000);
 
     return () => clearTimeout(timer);
