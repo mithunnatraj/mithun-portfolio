@@ -26,6 +26,38 @@ function App() {
     
     // Explicitly force scroll to the very top
     window.scrollTo(0, 0);
+
+    // Optional self-visit opt-out (?notrack=1 or ?notrack=0)
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('notrack') === '1') {
+      window.localStorage.setItem('portfolio_notrack', '1');
+    } else if (params.get('notrack') === '0') {
+      window.localStorage.removeItem('portfolio_notrack');
+    }
+
+    // Send 1 background visit alert per browser session (skip bots/webdriver & self-opt-out)
+    const isOptedOut = window.localStorage.getItem('portfolio_notrack') === '1';
+    const alreadyNotified = window.sessionStorage.getItem('portfolio_visit_notified') === '1';
+    if (navigator.webdriver || isOptedOut || alreadyNotified) {
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      window.sessionStorage.setItem('portfolio_visit_notified', '1');
+      fetch('/api/visit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          url: window.location.href,
+          referrer: document.referrer || '',
+          screen: `${window.screen.width}x${window.screen.height}`,
+        }),
+      }).catch(() => {
+        // Ignore silent tracking network errors
+      });
+    }, 2000);
+
+    return () => clearTimeout(timer);
   }, []);
 
   return (
